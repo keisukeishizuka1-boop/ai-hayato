@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>AIハヤト - 画像添付＋外部リンク4種コンソール</title>
+  <title>AIハヤト - バッジアイコン＆外部リンク5種コンソール</title>
   <style>
     :root {
       --bg-main: #070d19;
@@ -184,7 +184,7 @@
       color: #ff94af;
     }
 
-    /* 軽量SVGイラスト表示（常時アニメなし・状態変化時のみ切替） */
+    /* 軽量アバターバッジ表示（常時アニメなし・状態変化時のみ切替） */
     .avatar-strip {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -196,15 +196,16 @@
     }
 
     .avatar-svg-box {
-      width: 54px;
-      height: 54px;
-      flex: 0 0 54px;
-      border-radius: 12px;
-      background: var(--bg-sub);
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      width: 64px;
+      height: 64px;
+      flex: 0 0 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #14284b, #050b18 75%);
+      border: 2px solid rgba(0, 240, 255, 0.55);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     .avatar-info {
@@ -607,7 +608,7 @@
           <span>AIハヤト</span>
           <span class="status-pill" id="keyStatusPill">キー未設定</span>
         </div>
-        <div class="brand-sub" id="subStatusText">軽量画像添付＋外部リンク4種</div>
+        <div class="brand-sub" id="subStatusText">軽量バッジアイコン＋外部リンク5種</div>
       </div>
 
       <div class="controls-right">
@@ -621,17 +622,58 @@
       </div>
     </header>
 
-    <!-- 軽量SVGイラスト表示（常時アニメなし・状態変化時のみ切替） -->
+    <!-- 軽量アバターバッジSVG（常時アニメなし・状態変化時のみ切替） -->
     <section class="avatar-strip" aria-label="AIハヤト状態表示">
-      <div class="avatar-svg-box">
-        <svg id="hayatoSvg" width="46" height="46" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIハヤトのアイコン">
-          <circle id="svgRing" cx="24" cy="24" r="21" stroke="#00f0ff" stroke-width="2" />
-          <path d="M12 20C12 13.5 17.2 9 24 9C30.8 9 36 13.5 36 20L34.5 23C34 16.5 29.8 13 24 13C18.2 13 14 16.5 13.5 23L12 20Z" fill="#eef7ff" />
-          <path d="M14 21C14 27.5 18.4 32.5 24 32.5C29.6 32.5 34 27.5 34 21" stroke="#eef7ff" stroke-width="2.2" stroke-linecap="round" />
-          <line x1="16.5" y1="20.5" x2="21.5" y2="20.5" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" />
-          <line x1="26.5" y1="20.5" x2="31.5" y2="20.5" stroke="#00f0ff" stroke-width="2.2" stroke-linecap="round" />
-          <path id="svgMouth" d="M20.5 27.5H27.5" stroke="#eef7ff" stroke-width="2" stroke-linecap="round" />
-          <path d="M11 41C13 36.5 18 34.5 24 34.5C30 34.5 35 36.5 37 41" fill="#182c4f" stroke="#00f0ff" stroke-width="1.6" />
+      <div class="avatar-svg-box" id="avatarSvgBox">
+        <svg id="hayatoSvg" width="60" height="60" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AIハヤトのアバターバッジ">
+          <!-- 背景の星屑ドット（静的） -->
+          <circle cx="11" cy="14" r="1" fill="#7dd3fc" opacity="0.8" />
+          <circle cx="53" cy="13" r="1.2" fill="#e0f2fe" opacity="0.85" />
+          <circle cx="9" cy="41" r="1.1" fill="#38bdf8" opacity="0.7" />
+          <circle cx="55" cy="39" r="1" fill="#bae6fd" opacity="0.75" />
+
+          <!-- 青いスーツの胴体・肩 -->
+          <path d="M15 58C15 47.5 21 43.5 32 43.5C43 43.5 49 47.5 49 58H15Z" fill="#1769d6" stroke="#08162c" stroke-width="1.8" />
+          <!-- 白シャツとネクタイの襟元 -->
+          <path d="M26 44L32 51L38 44H26Z" fill="#dbeafe" />
+          <path d="M30.5 45.5H33.5L34.3 51.5L32 53L29.7 51.5L30.5 45.5Z" fill="#1e3a8a" />
+          <!-- スーツの襟ライン -->
+          <path d="M25.5 44.5L30.5 52.5M38.5 44.5L33.5 52.5" stroke="#0b2956" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- 耳 -->
+          <ellipse cx="15.5" cy="27.5" rx="2.6" ry="3.4" fill="#a8c7e8" stroke="#0b2242" stroke-width="1.5" />
+          <ellipse cx="48.5" cy="27.5" rx="2.6" ry="3.4" fill="#a8c7e8" stroke="#0b2242" stroke-width="1.5" />
+
+          <!-- ふっくらした頬と輪郭（クールな青白トーン） -->
+          <path d="M18 19C18 12.5 24 9.5 32 9.5C40 9.5 46 12.5 46 19C46 21.5 45.8 23.5 46.8 25.5C49.6 27.6 50.6 31.8 48.2 35.2C45.8 38.6 41 39.2 38.2 38.6C36.5 40.8 34.4 42 32 42C29.6 42 27.5 40.8 25.8 38.6C23 39.2 18.2 38.6 15.8 35.2C13.4 31.8 14.4 27.6 17.2 25.5C18.2 23.5 18 21.5 18 19Z" fill="#b8d4f0" stroke="#0b2242" stroke-width="1.8" />
+
+          <!-- 紺色のショートヘア・ギザギザ前髪 -->
+          <path d="M16.5 23.5C15.5 15 21.5 8.5 32 8.5C42.5 8.5 48.5 15 47.5 23.5C46.5 20.5 45 18.5 43.2 17.8L41.5 21.2L39.2 17.5L36.5 21.5L33.8 17.5L31.2 21.8L28.5 17.6L25.5 21.2L23 17.6L20.5 21L18.8 18C17.6 19.2 17 21 16.5 23.5Z" fill="#0d265c" stroke="#06122b" stroke-width="1.5" stroke-linejoin="round" />
+
+          <!-- キリッとした眉毛 -->
+          <path d="M21 22.8C23 21.6 26.2 22.2 28.5 24" stroke="#091938" stroke-width="1.9" stroke-linecap="round" />
+          <path d="M43 22.8C41 21.6 37.8 22.2 35.5 24" stroke="#091938" stroke-width="1.9" stroke-linecap="round" />
+
+          <!-- ジト目・冷静な瞳 -->
+          <ellipse cx="25" cy="26.2" rx="3.7" ry="2.3" fill="#eef6ff" stroke="#0b2242" stroke-width="1.3" />
+          <circle cx="25.3" cy="26.2" r="1.2" fill="#091938" />
+          <line x1="21.2" y1="25.2" x2="28.8" y2="25.6" stroke="#0b2242" stroke-width="1.5" stroke-linecap="round" />
+
+          <ellipse cx="39" cy="26.2" rx="3.7" ry="2.3" fill="#eef6ff" stroke="#0b2242" stroke-width="1.3" />
+          <circle cx="38.7" cy="26.2" r="1.2" fill="#091938" />
+          <line x1="35.2" y1="25.6" x2="42.8" y2="25.2" stroke="#0b2242" stroke-width="1.5" stroke-linecap="round" />
+
+          <!-- 鼻と頬のライン -->
+          <path d="M29.8 30.2C30.8 31.3 33.2 31.3 34.2 30.2" stroke="#4f749c" stroke-width="1.4" stroke-linecap="round" />
+          <path d="M24.2 31.8C22.2 33.4 22.4 36.2 24.5 37.5" stroke="#5b82ab" stroke-width="1.3" stroke-linecap="round" />
+          <path d="M39.8 31.8C41.8 33.4 41.6 36.2 39.5 37.5" stroke="#5b82ab" stroke-width="1.3" stroke-linecap="round" />
+
+          <!-- 状態に応じて変化する口元 -->
+          <path id="svgMouth" d="M27.2 34.5C29.5 36.5 34.5 36.5 36.8 34.5" stroke="#091938" stroke-width="1.8" stroke-linecap="round" />
+
+          <!-- 前で組んだ両手 -->
+          <ellipse cx="29.5" cy="54.5" rx="4.4" ry="3" fill="#b8d4f0" stroke="#0b2242" stroke-width="1.5" />
+          <ellipse cx="34.8" cy="55.2" rx="4.4" ry="3" fill="#a8c7e8" stroke="#0b2242" stroke-width="1.5" />
         </svg>
       </div>
       <div class="avatar-info">
@@ -639,7 +681,7 @@
           <span class="avatar-name">HAYATO // CONSOLE</span>
           <span class="avatar-state-tag" id="avatarStateTag">待機中</span>
         </div>
-        <div class="avatar-caption" id="avatarCaption">画像1枚の要約・説明にも対応しております、殿。</div>
+        <div class="avatar-caption" id="avatarCaption">アバターバッジと外部リンク5種を整えました、殿。</div>
       </div>
     </section>
 
@@ -649,7 +691,7 @@
       <a class="hyperlink-btn" href="https://www.jma.go.jp/bosai/forecast/" target="_blank" rel="noopener noreferrer">
         🌐 気象庁・天気を開く ↗
       </a>
-      <a class="hyperlink-btn" href="https://transit.yahoo.co.jp/traininfo" target="_blank" rel="noopener noreferrer">
+      <a class="hyperlink-btn" href="https://transit.yahoo.co.jp" target="_blank" rel="noopener noreferrer">
         🚆 鉄道運行状況 ↗
       </a>
       <a class="hyperlink-btn" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer">
@@ -657,6 +699,9 @@
       </a>
       <a class="hyperlink-btn" href="https://news.yahoo.co.jp/" target="_blank" rel="noopener noreferrer">
         📰 Yahooニュース ↗
+      </a>
+      <a class="hyperlink-btn" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer">
+        ✨ Gemini ↗
       </a>
     </nav>
 
@@ -766,9 +811,9 @@
     const subStatusText = document.getElementById("subStatusText");
     const clearChatBtn = document.getElementById("clearChatBtn");
 
+    const avatarSvgBox = document.getElementById("avatarSvgBox");
     const avatarStateTag = document.getElementById("avatarStateTag");
     const avatarCaption = document.getElementById("avatarCaption");
-    const svgRing = document.getElementById("svgRing");
     const svgMouth = document.getElementById("svgMouth");
 
     const keyModal = document.getElementById("keyModal");
@@ -793,7 +838,7 @@
     let isListening = false;
     let recognition = null;
     let speechUnlocked = false;
-    let pendingImage = null; // { name, mimeType, base64Data }
+    let pendingImage = null;
     const conversationHistory = [];
 
     function clearPendingImage() {
@@ -804,7 +849,6 @@
       attachLabel.textContent = "";
     }
 
-    // 端末負荷を抑えるため、最大1024px・JPEG品質0.82に縮小してBase64化する
     function compressImageToInlineData(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -841,7 +885,6 @@
               return;
             }
             const base64Data = dataUrl.slice(commaIdx + 1);
-            // 解放してメモリを節約
             canvas.width = 0;
             canvas.height = 0;
             resolve({
@@ -897,32 +940,32 @@
       if (mode === "busy") {
         avatarStateTag.textContent = "応答確認中";
         avatarStateTag.classList.add("busy");
-        svgRing.setAttribute("stroke", "#ffd166");
-        svgMouth.setAttribute("d", "M21 27.5H27");
-        svgMouth.setAttribute("stroke", "#ffd166");
+        avatarSvgBox.style.borderColor = "#ffd166";
+        svgMouth.setAttribute("d", "M28.5 35.2H35.5");
+        svgMouth.setAttribute("stroke", "#091938");
       } else if (mode === "listening") {
         avatarStateTag.textContent = "音声聞き取り中";
         avatarStateTag.classList.add("busy");
-        svgRing.setAttribute("stroke", "#ffd166");
-        svgMouth.setAttribute("d", "M21.5 27.5C22.5 29 25.5 29 26.5 27.5");
-        svgMouth.setAttribute("stroke", "#ffd166");
+        avatarSvgBox.style.borderColor = "#ffd166";
+        svgMouth.setAttribute("d", "M29 34.8C30.5 36.6 33.5 36.6 35 34.8");
+        svgMouth.setAttribute("stroke", "#091938");
       } else if (mode === "speaking") {
         avatarStateTag.textContent = "音声出力中";
         avatarStateTag.classList.add("speaking");
-        svgRing.setAttribute("stroke", "#00ffaa");
-        svgMouth.setAttribute("d", "M20.5 27C22 29.5 26 29.5 27.5 27");
-        svgMouth.setAttribute("stroke", "#00ffaa");
+        avatarSvgBox.style.borderColor = "#00ffaa";
+        svgMouth.setAttribute("d", "M27.2 34C29.5 37.6 34.5 37.6 36.8 34");
+        svgMouth.setAttribute("stroke", "#091938");
       } else if (mode === "error") {
         avatarStateTag.textContent = "要確認";
         avatarStateTag.classList.add("error");
-        svgRing.setAttribute("stroke", "#ff4d79");
-        svgMouth.setAttribute("d", "M20.5 28.5C22 26.8 26 26.8 27.5 28.5");
-        svgMouth.setAttribute("stroke", "#ff94af");
+        avatarSvgBox.style.borderColor = "#ff4d79";
+        svgMouth.setAttribute("d", "M27.5 36.5C29.8 34.5 34.2 34.5 36.5 36.5");
+        svgMouth.setAttribute("stroke", "#881337");
       } else {
         avatarStateTag.textContent = "待機中";
-        svgRing.setAttribute("stroke", "#00f0ff");
-        svgMouth.setAttribute("d", "M20.5 27.5H27.5");
-        svgMouth.setAttribute("stroke", "#eef7ff");
+        avatarSvgBox.style.borderColor = "rgba(0, 240, 255, 0.55)";
+        svgMouth.setAttribute("d", "M27.2 34.5C29.5 36.5 34.5 36.5 36.8 34.5");
+        svgMouth.setAttribute("stroke", "#091938");
       }
       if (caption) {
         avatarCaption.textContent = caption;
@@ -1227,10 +1270,10 @@
 
     function initGreeting() {
       chatPanel.innerHTML = "";
-      setAvatarVisualState("idle", "画像1枚の要約・説明にも対応しております、殿。");
+      setAvatarVisualState("idle", "アバターバッジと外部リンク5種を整えました、殿。");
       appendMessage(
         "hayato",
-        "AIハヤトです、殿。軽さと安定性を守るため、「🖼️ 画像」ボタンを1つ追加いたしました。画像を選んで送信していただければ、要点を簡潔にご報告いたします。",
+        "AIハヤトです、殿。バッジ風のアバターイラストに刷新し、鉄道運行状況のリンク修正と「Gemini」への外部リンク追加も完了いたしました。ご用件をお申し付けください。",
         "AIハヤト",
         { allowSpeak: false }
       );
@@ -1452,7 +1495,6 @@
         });
       }
 
-      // 履歴は軽量化のためテキスト中心で保持（画像データを履歴に溜め込まない）
       const nextContents = [
         ...conversationHistory.slice(-6),
         { role: "user", parts: userParts }
